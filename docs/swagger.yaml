@@ -1,0 +1,2933 @@
+definitions:
+  dto.AccountCreateReq:
+    properties:
+      account_name:
+        description: 账户名称
+        maxLength: 50
+        type: string
+      account_type:
+        description: 账户类型 1-现金 2-储蓄卡 3-信用卡 4-支付宝 5-微信 6-储值卡 7-其他
+        enum:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        type: integer
+      credit_limit:
+        description: 信用卡额度
+        minimum: 0
+        type: number
+      currency:
+        description: 币种
+        maxLength: 10
+        type: string
+      initial_balance:
+        description: 初始余额
+        minimum: 0
+        type: number
+      remark:
+        description: 备注
+        maxLength: 255
+        type: string
+      sort:
+        description: 排序
+        minimum: 0
+        type: integer
+    required:
+    - account_name
+    - account_type
+    - currency
+    type: object
+  dto.AccountStatItem:
+    properties:
+      account_id:
+        description: 账户ID
+        type: integer
+      account_name:
+        description: 账户名称
+        type: string
+      balance:
+        description: 余额
+        type: number
+      percentage:
+        description: 占比
+        type: number
+    type: object
+  dto.AccountUpdateReq:
+    properties:
+      account_name:
+        description: 账户名称
+        maxLength: 50
+        type: string
+      account_type:
+        description: 账户类型 1-现金 2-储蓄卡 3-信用卡 4-支付宝 5-微信 6-储值卡 7-其他
+        enum:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        type: integer
+      currency:
+        description: 币种
+        maxLength: 10
+        type: string
+      remark:
+        description: 备注
+        maxLength: 255
+        type: string
+      sort:
+        description: 排序
+        minimum: 0
+        type: integer
+    required:
+    - account_name
+    - account_type
+    - currency
+    type: object
+  dto.BillCreateReq:
+    properties:
+      account_id:
+        description: 账户ID
+        type: integer
+      amount:
+        description: 金额
+        type: number
+      bill_img:
+        description: 账单图片
+        maxLength: 255
+        type: string
+      bill_time:
+        description: 记账时间
+        type: string
+      bill_type:
+        description: 账单类型
+        enum:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        type: integer
+      category_id:
+        description: 分类ID
+        type: integer
+      currency:
+        description: 币种
+        type: string
+      ledger_id:
+        description: 账本ID
+        type: integer
+      remark:
+        description: 备注
+        maxLength: 500
+        type: string
+      tag_ids:
+        description: 标签ID列表
+        items:
+          type: integer
+        type: array
+      target_account_id:
+        description: 目标账户ID（转账用）
+        type: integer
+    required:
+    - account_id
+    - amount
+    - bill_time
+    - bill_type
+    - category_id
+    - currency
+    - ledger_id
+    type: object
+  dto.BillQueryReq:
+    properties:
+      account_id:
+        description: 账户ID
+        type: integer
+      bill_type:
+        description: 账单类型
+        type: integer
+      category_id:
+        description: 分类ID
+        type: integer
+      end_time:
+        description: 结束时间
+        type: string
+      ledger_id:
+        description: 账本ID
+        type: integer
+      page:
+        description: 页码
+        minimum: 1
+        type: integer
+      page_size:
+        description: 页大小
+        minimum: 1
+        type: integer
+      start_time:
+        description: 开始时间
+        type: string
+    required:
+    - page
+    - page_size
+    type: object
+  dto.BillUpdateReq:
+    properties:
+      amount:
+        description: 金额
+        type: number
+      bill_img:
+        description: 账单图片
+        type: string
+      bill_time:
+        description: 记账时间
+        type: string
+      category_id:
+        description: 分类ID
+        type: integer
+      remark:
+        description: 备注
+        type: string
+      target_account_id:
+        description: 目标账户ID
+        type: integer
+    type: object
+  dto.BudgetCreateReq:
+    properties:
+      budget_amount:
+        description: 预算金额
+        type: number
+      budget_type:
+        description: 预算类型
+        enum:
+        - 1
+        - 2
+        type: integer
+      category_id:
+        description: 分类ID（仅分类预算有效）
+        type: integer
+      cycle_type:
+        description: 周期类型
+        enum:
+        - 1
+        - 2
+        type: integer
+      ledger_id:
+        description: 账本ID
+        type: integer
+      month:
+        description: 月份（仅月度预算有效）
+        maximum: 12
+        minimum: 1
+        type: integer
+      year:
+        description: 年份
+        type: integer
+    required:
+    - budget_amount
+    - budget_type
+    - cycle_type
+    - ledger_id
+    - year
+    type: object
+  dto.BudgetUpdateReq:
+    properties:
+      budget_amount:
+        description: 预算金额
+        type: number
+    required:
+    - budget_amount
+    type: object
+  dto.CategoryCreateReq:
+    properties:
+      category_name:
+        description: 分类名称
+        maxLength: 50
+        type: string
+      category_type:
+        description: 分类类型 1-收入 2-支出 3-转账
+        enum:
+        - 1
+        - 2
+        - 3
+        type: integer
+      color:
+        description: 颜色值
+        maxLength: 20
+        type: string
+      icon:
+        description: 图标标识
+        maxLength: 50
+        type: string
+      ledger_id:
+        description: 账本ID（NULL表示全局）
+        type: integer
+      sort:
+        description: 排序
+        minimum: 0
+        type: integer
+    required:
+    - category_name
+    - category_type
+    type: object
+  dto.CategoryStatItem:
+    properties:
+      amount:
+        description: 金额
+        type: number
+      category_id:
+        description: 分类ID
+        type: integer
+      category_name:
+        description: 分类名称
+        type: string
+      percentage:
+        description: 占比
+        type: number
+    type: object
+  dto.CategoryUpdateReq:
+    properties:
+      category_name:
+        description: 分类名称
+        maxLength: 50
+        type: string
+      color:
+        description: 颜色值
+        maxLength: 20
+        type: string
+      icon:
+        description: 图标标识
+        maxLength: 50
+        type: string
+      sort:
+        description: 排序
+        minimum: 0
+        type: integer
+    required:
+    - category_name
+    type: object
+  dto.ChangePasswordReq:
+    properties:
+      new_password:
+        description: 新密码
+        minLength: 8
+        type: string
+      old_password:
+        description: 旧密码
+        minLength: 8
+        type: string
+    required:
+    - new_password
+    - old_password
+    type: object
+  dto.CycleBillCreateReq:
+    properties:
+      account_id:
+        description: 账户ID
+        type: integer
+      amount:
+        description: 金额
+        type: number
+      bill_type:
+        description: 账单类型
+        enum:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        - 6
+        - 7
+        - 8
+        type: integer
+      category_id:
+        description: 分类ID
+        type: integer
+      currency:
+        description: 币种
+        type: string
+      cycle_interval:
+        description: 周期间隔
+        type: integer
+      cycle_type:
+        description: 周期类型
+        enum:
+        - 1
+        - 2
+        - 3
+        - 4
+        - 5
+        type: integer
+      end_time:
+        description: 结束时间
+        type: string
+      execute_day:
+        description: 执行日
+        maxLength: 50
+        type: string
+      ledger_id:
+        description: 账本ID
+        type: integer
+      remark:
+        description: 备注
+        maxLength: 500
+        type: string
+      start_time:
+        description: 开始时间
+        type: string
+      target_account_id:
+        description: 目标账户ID（转账用）
+        type: integer
+    required:
+    - account_id
+    - amount
+    - bill_type
+    - category_id
+    - currency
+    - cycle_interval
+    - cycle_type
+    - ledger_id
+    - start_time
+    type: object
+  dto.CycleBillUpdateReq:
+    properties:
+      remark:
+        description: 备注
+        maxLength: 500
+        type: string
+      status:
+        description: 状态（0-暂停，1-运行中）
+        enum:
+        - 0
+        - 1
+        type: integer
+    required:
+    - status
+    type: object
+  dto.InstallmentCreateReq:
+    properties:
+      installment_name:
+        description: 分期名称
+        maxLength: 50
+        type: string
+      ledger_id:
+        description: 账本ID
+        type: integer
+      pay_account_id:
+        description: 还款账户ID
+        type: integer
+      period_amount:
+        description: 每期金额
+        type: number
+      start_time:
+        description: 开始时间
+        type: string
+      total_amount:
+        description: 分期总金额
+        type: number
+      total_period:
+        description: 总期数
+        type: integer
+    required:
+    - installment_name
+    - ledger_id
+    - pay_account_id
+    - period_amount
+    - start_time
+    - total_amount
+    - total_period
+    type: object
+  dto.InstallmentRepayReq:
+    properties:
+      amount:
+        description: 还款金额
+        type: number
+    required:
+    - amount
+    type: object
+  dto.LedgerCreateReq:
+    properties:
+      currency:
+        description: 币种
+        maxLength: 10
+        type: string
+      description:
+        description: 描述
+        maxLength: 255
+        type: string
+      ext_json:
+        additionalProperties: true
+        description: 扩展配置
+        type: object
+      is_default:
+        description: 是否默认账本
+        enum:
+        - 0
+        - 1
+        type: integer
+      ledger_name:
+        description: 账本名称
+        maxLength: 50
+        type: string
+      month_start_day:
+        description: 月度起始日
+        maximum: 28
+        minimum: 1
+        type: integer
+    required:
+    - currency
+    - ledger_name
+    - month_start_day
+    type: object
+  dto.LedgerShareReq:
+    properties:
+      expire_time:
+        description: 过期时间
+        type: string
+      ledger_id:
+        description: 账本ID
+        type: integer
+      permission:
+        description: 权限
+        enum:
+        - 1
+        - 2
+        - 3
+        type: integer
+      user_id:
+        description: 被共享用户ID
+        type: integer
+    required:
+    - ledger_id
+    - permission
+    - user_id
+    type: object
+  dto.LedgerUpdateReq:
+    properties:
+      currency:
+        description: 币种
+        maxLength: 10
+        type: string
+      description:
+        description: 描述
+        maxLength: 255
+        type: string
+      ext_json:
+        additionalProperties: true
+        description: 扩展配置
+        type: object
+      id:
+        description: 账本ID
+        type: integer
+      is_default:
+        description: 是否默认账本
+        enum:
+        - 0
+        - 1
+        type: integer
+      ledger_name:
+        description: 账本名称
+        maxLength: 50
+        type: string
+      month_start_day:
+        description: 月度起始日
+        maximum: 28
+        minimum: 1
+        type: integer
+    required:
+    - id
+    type: object
+  dto.PageResp:
+    properties:
+      list:
+        description: 数据列表
+      page:
+        description: 当前页码
+        type: integer
+      page_size:
+        description: 页大小
+        type: integer
+      total:
+        description: 总条数
+        type: integer
+    type: object
+  dto.RefreshTokenReq:
+    properties:
+      refresh_token:
+        description: 刷新令牌
+        type: string
+    required:
+    - refresh_token
+    type: object
+  dto.RefreshTokenResp:
+    properties:
+      access_token:
+        description: 新的访问令牌
+        type: string
+      expire_in:
+        description: 过期时间（秒）
+        type: integer
+    type: object
+  dto.Response:
+    properties:
+      code:
+        description: 错误码 0-成功 其他-失败
+        type: integer
+      data:
+        description: 业务数据
+      msg:
+        description: 提示信息
+        type: string
+    type: object
+  dto.StatAccountResp:
+    properties:
+      items:
+        description: 账户统计项
+        items:
+          $ref: '#/definitions/dto.AccountStatItem'
+        type: array
+      total_balance:
+        description: 总余额
+        type: number
+    type: object
+  dto.StatCategoryResp:
+    properties:
+      items:
+        description: 分类统计项
+        items:
+          $ref: '#/definitions/dto.CategoryStatItem'
+        type: array
+      total_amount:
+        description: 总金额
+        type: number
+    type: object
+  dto.StatOverviewResp:
+    properties:
+      ledger_balance:
+        description: 账本总余额
+        type: number
+      month_expense:
+        description: 本月支出
+        type: number
+      month_income:
+        description: 本月收入
+        type: number
+      today_expense:
+        description: 今日支出
+        type: number
+      today_income:
+        description: 今日收入
+        type: number
+      total_balance:
+        description: 账户总余额
+        type: number
+      week_expense:
+        description: 本周支出
+        type: number
+      week_income:
+        description: 本周收入
+        type: number
+      year_expense:
+        description: 本年支出
+        type: number
+      year_income:
+        description: 本年收入
+        type: number
+    type: object
+  dto.TagCreateReq:
+    properties:
+      color:
+        description: 标签颜色
+        maxLength: 20
+        type: string
+      ledger_id:
+        description: 账本ID（可选，为空时为全局标签）
+        type: integer
+      name:
+        description: 标签名称
+        maxLength: 50
+        type: string
+    required:
+    - color
+    - name
+    type: object
+  dto.TagUpdateReq:
+    properties:
+      color:
+        description: 标签颜色
+        maxLength: 20
+        type: string
+      name:
+        description: 标签名称
+        maxLength: 50
+        type: string
+    type: object
+  dto.UserInfoResp:
+    properties:
+      avatar:
+        type: string
+      create_time:
+        type: string
+      email:
+        type: string
+      member_expire_time:
+        type: string
+      member_type:
+        type: integer
+      nickname:
+        type: string
+      phone:
+        type: string
+      status:
+        type: integer
+      user_id:
+        type: integer
+      username:
+        type: string
+    type: object
+  dto.UserLoginReq:
+    properties:
+      password:
+        description: 密码
+        type: string
+      username:
+        description: 用户名/手机号
+        type: string
+    required:
+    - password
+    - username
+    type: object
+  dto.UserLoginResp:
+    properties:
+      expire_in:
+        description: 访问令牌过期时间（秒）
+        type: integer
+      member_expire_time:
+        description: 会员过期时间
+        type: string
+      member_type:
+        description: 会员类型
+        type: integer
+      nickname:
+        description: 昵称
+        type: string
+      refresh_token:
+        description: 刷新令牌
+        type: string
+      token:
+        description: 访问令牌
+        type: string
+      user_id:
+        description: 用户ID
+        type: integer
+    type: object
+  dto.UserRegisterReq:
+    properties:
+      nickname:
+        description: 昵称
+        maxLength: 50
+        type: string
+      password:
+        description: 密码
+        maxLength: 20
+        minLength: 6
+        type: string
+      phone:
+        description: 手机号
+        type: string
+      username:
+        description: 用户名/手机号
+        maxLength: 50
+        minLength: 6
+        type: string
+    required:
+    - nickname
+    - password
+    - username
+    type: object
+  dto.UserUpdateReq:
+    properties:
+      avatar:
+        description: 头像URL
+        type: string
+      email:
+        description: 邮箱
+        type: string
+      nickname:
+        description: 昵称
+        maxLength: 50
+        type: string
+      phone:
+        description: 手机号
+        type: string
+    type: object
+  model.BizBill:
+    properties:
+      account_id:
+        type: integer
+      amount:
+        type: number
+      bill_img:
+        type: string
+      bill_time:
+        type: string
+      bill_type:
+        type: integer
+      category_id:
+        type: integer
+      create_time:
+        type: string
+      currency:
+        type: string
+      cycle_id:
+        type: integer
+      id:
+        type: integer
+      installment_id:
+        type: integer
+      is_cycle:
+        type: integer
+      is_installment:
+        type: integer
+      ledger_id:
+        type: integer
+      remark:
+        type: string
+      target_account_id:
+        type: integer
+      update_time:
+        type: string
+      user_id:
+        type: integer
+    type: object
+  model.BizBudget:
+    properties:
+      budget_amount:
+        type: number
+      budget_type:
+        type: integer
+      category_id:
+        type: integer
+      create_time:
+        type: string
+      cycle_type:
+        type: integer
+      id:
+        type: integer
+      ledger_id:
+        type: integer
+      month:
+        type: integer
+      update_time:
+        type: string
+      used_amount:
+        type: number
+      user_id:
+        type: integer
+      year:
+        type: integer
+    type: object
+  model.BizCategory:
+    properties:
+      category_name:
+        type: string
+      category_type:
+        type: integer
+      color:
+        type: string
+      create_time:
+        type: string
+      icon:
+        type: string
+      id:
+        type: integer
+      is_system:
+        type: integer
+      ledger_id:
+        type: integer
+      sort:
+        type: integer
+      update_time:
+        type: string
+      user_id:
+        type: integer
+    type: object
+  model.BizCycleBill:
+    properties:
+      account_id:
+        type: integer
+      amount:
+        type: number
+      bill_type:
+        type: integer
+      category_id:
+        type: integer
+      create_time:
+        type: string
+      cycle_interval:
+        type: integer
+      cycle_type:
+        type: integer
+      end_time:
+        type: string
+      execute_day:
+        type: string
+      id:
+        type: integer
+      ledger_id:
+        type: integer
+      remark:
+        type: string
+      start_time:
+        type: string
+      status:
+        type: integer
+      target_account_id:
+        type: integer
+      update_time:
+        type: string
+      user_id:
+        type: integer
+    type: object
+  model.BizInstallment:
+    properties:
+      create_time:
+        type: string
+      current_period:
+        type: integer
+      id:
+        type: integer
+      installment_name:
+        type: string
+      ledger_id:
+        type: integer
+      pay_account_id:
+        type: integer
+      period_amount:
+        type: number
+      start_time:
+        type: string
+      status:
+        type: integer
+      total_amount:
+        type: number
+      total_period:
+        type: integer
+      update_time:
+        type: string
+      user_id:
+        type: integer
+    type: object
+  model.BizLedger:
+    properties:
+      create_time:
+        type: string
+      currency:
+        type: string
+      description:
+        type: string
+      ext_json:
+        $ref: '#/definitions/model.JSONString'
+      id:
+        type: integer
+      is_default:
+        type: integer
+      ledger_name:
+        type: string
+      month_start_day:
+        type: integer
+      owner_id:
+        type: integer
+      update_time:
+        type: string
+    type: object
+  model.BizTag:
+    properties:
+      color:
+        type: string
+      create_time:
+        type: string
+      id:
+        type: integer
+      tag_name:
+        type: string
+      update_time:
+        type: string
+      user_id:
+        type: integer
+    type: object
+  model.JSONString:
+    additionalProperties: true
+    type: object
+info:
+  contact: {}
+paths:
+  /api/v1/account:
+    get:
+      consumes:
+      - application/json
+      description: 查询用户的账户列表，返回账户详情和总余额
+      parameters:
+      - description: 账户类型
+        in: query
+        name: type
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 查询成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  additionalProperties: true
+                  type: object
+              type: object
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 查询账户列表
+      tags:
+      - 账户模块
+    post:
+      consumes:
+      - application/json
+      description: 创建新的账户，支持设置初始余额和信用额度
+      parameters:
+      - description: 账户创建信息
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.AccountCreateReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 创建成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  additionalProperties: true
+                  type: object
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 创建账户
+      tags:
+      - 账户模块
+  /api/v1/account/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: 软删除账户，余额为0且无交易记录的账户可删除
+      parameters:
+      - description: 账户ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 删除成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  additionalProperties: true
+                  type: object
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: 账户不存在
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 删除账户
+      tags:
+      - 账户模块
+    put:
+      consumes:
+      - application/json
+      description: 修改账户名称、类型、备注等信息
+      parameters:
+      - description: 账户ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 更新信息
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.AccountUpdateReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 更新成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  additionalProperties: true
+                  type: object
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: 账户不存在
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 更新账户
+      tags:
+      - 账户模块
+  /api/v1/bill:
+    post:
+      consumes:
+      - application/json
+      description: 创建收支或转账账单，支持校验账本、分类、账户权限，更新账户余额
+      parameters:
+      - description: 账单信息
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.BillCreateReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 创建成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  additionalProperties: true
+                  type: object
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 创建账单
+      tags:
+      - 账单模块
+  /api/v1/bill/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: 软删除账单，同步回滚账户余额
+      parameters:
+      - description: 账单ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 删除成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  additionalProperties: true
+                  type: object
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: 账单不存在
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 删除账单
+      tags:
+      - 账单模块
+    get:
+      consumes:
+      - application/json
+      description: 根据账单ID获取账单详细信息，包含标签、关联分类、账户名称
+      parameters:
+      - description: 账单ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 获取成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.BizBill'
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: 账单不存在
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 获取账单详情
+      tags:
+      - 账单模块
+    put:
+      consumes:
+      - application/json
+      description: 修改账单金额、分类、时间等，同步更新账户余额
+      parameters:
+      - description: 账单ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 更新信息
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.BillUpdateReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 更新成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  additionalProperties: true
+                  type: object
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: 账单不存在
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 更新账单
+      tags:
+      - 账单模块
+  /api/v1/bill/query:
+    post:
+      consumes:
+      - application/json
+      description: 按账本、类型、时间、分类等条件分页查询账单，关联返回分类、账户名称
+      parameters:
+      - description: 查询条件
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.BillQueryReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 查询成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  allOf:
+                  - $ref: '#/definitions/dto.PageResp'
+                  - properties:
+                      list:
+                        items:
+                          $ref: '#/definitions/model.BizBill'
+                        type: array
+                    type: object
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 分页查询账单
+      tags:
+      - 账单模块
+  /api/v1/budget:
+    get:
+      consumes:
+      - application/json
+      description: 查询用户的预算列表，支持分页和多条件筛选
+      parameters:
+      - description: 账本ID
+        in: query
+        name: ledger_id
+        type: integer
+      - description: 预算类型：1全局，2分类
+        in: query
+        name: budget_type
+        type: integer
+      - description: 周期类型：1月度，2年度
+        in: query
+        name: cycle_type
+        type: integer
+      - description: 年份
+        in: query
+        name: year
+        type: integer
+      - description: 月份
+        in: query
+        name: month
+        type: integer
+      - description: 页码，默认1
+        in: query
+        name: page
+        type: integer
+      - description: 每页大小，默认10
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 查询成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  allOf:
+                  - $ref: '#/definitions/dto.PageResp'
+                  - properties:
+                      list:
+                        items:
+                          $ref: '#/definitions/model.BizBudget'
+                        type: array
+                    type: object
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 查询预算列表
+      tags:
+      - 预算模块
+    post:
+      consumes:
+      - application/json
+      description: 创建月度或年度预算，支持全局预算和分类预算
+      parameters:
+      - description: 预算创建信息
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.BudgetCreateReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 创建成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  additionalProperties: true
+                  type: object
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 创建预算
+      tags:
+      - 预算模块
+  /api/v1/budget/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: 删除预算记录
+      parameters:
+      - description: 预算ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 删除成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  additionalProperties: true
+                  type: object
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: 预算不存在
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 删除预算
+      tags:
+      - 预算模块
+    put:
+      consumes:
+      - application/json
+      description: 修改预算金额
+      parameters:
+      - description: 预算ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 更新信息
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.BudgetUpdateReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 更新成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  additionalProperties: true
+                  type: object
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: 预算不存在
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 更新预算
+      tags:
+      - 预算模块
+  /api/v1/category:
+    get:
+      consumes:
+      - application/json
+      description: 查询用户的分类列表，支持按类型和账本筛选
+      parameters:
+      - description: 分类类型：1收入，2支出
+        in: query
+        name: type
+        type: integer
+      - description: 账本ID
+        in: query
+        name: ledger_id
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 查询成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/model.BizCategory'
+                  type: array
+              type: object
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 查询分类列表
+      tags:
+      - 分类模块
+    post:
+      consumes:
+      - application/json
+      description: 创建新的收支分类，支持自定义图标和颜色
+      parameters:
+      - description: 分类创建信息
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CategoryCreateReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 创建成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  additionalProperties: true
+                  type: object
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 创建分类
+      tags:
+      - 分类模块
+  /api/v1/category/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: 软删除分类，仅非系统分类可删除
+      parameters:
+      - description: 分类ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 删除成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  additionalProperties: true
+                  type: object
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: 分类不存在
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 删除分类
+      tags:
+      - 分类模块
+    put:
+      consumes:
+      - application/json
+      description: 修改分类名称、图标、颜色等信息
+      parameters:
+      - description: 分类ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 更新信息
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CategoryUpdateReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 更新成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  additionalProperties: true
+                  type: object
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: 分类不存在
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 更新分类
+      tags:
+      - 分类模块
+  /api/v1/cycle-bill:
+    get:
+      consumes:
+      - application/json
+      description: 查询用户的周期账单列表，支持分页和筛选
+      parameters:
+      - description: 账本ID
+        in: query
+        name: ledger_id
+        type: integer
+      - description: 状态：1运行中，2暂停，3结束
+        in: query
+        name: status
+        type: integer
+      - description: 页码，默认1
+        in: query
+        name: page
+        type: integer
+      - description: 每页大小，默认10
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 查询成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  allOf:
+                  - $ref: '#/definitions/dto.PageResp'
+                  - properties:
+                      list:
+                        items:
+                          $ref: '#/definitions/model.BizCycleBill'
+                        type: array
+                    type: object
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 查询周期账单列表
+      tags:
+      - 周期账单模块
+    post:
+      consumes:
+      - application/json
+      description: 创建周期性自动执行的账单，支持设置执行周期和规则
+      parameters:
+      - description: 周期账单创建信息
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CycleBillCreateReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 创建成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  additionalProperties: true
+                  type: object
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 创建周期账单
+      tags:
+      - 周期账单模块
+  /api/v1/cycle-bill/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: 删除周期账单，停止自动执行
+      parameters:
+      - description: 周期账单ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 删除成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  additionalProperties: true
+                  type: object
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: 周期账单不存在
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 删除周期账单
+      tags:
+      - 周期账单模块
+    put:
+      consumes:
+      - application/json
+      description: 修改周期账单的运行状态，如暂停、恢复等
+      parameters:
+      - description: 周期账单ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 状态更新信息
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CycleBillUpdateReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 更新成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  additionalProperties: true
+                  type: object
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: 周期账单不存在
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 更新周期账单状态
+      tags:
+      - 周期账单模块
+  /api/v1/installment:
+    get:
+      consumes:
+      - application/json
+      description: 查询用户的分期账单列表，支持分页和筛选
+      parameters:
+      - description: 账本ID
+        in: query
+        name: ledger_id
+        type: integer
+      - description: 状态：1还款中，2已还清
+        in: query
+        name: status
+        type: integer
+      - description: 页码，默认1
+        in: query
+        name: page
+        type: integer
+      - description: 每页大小，默认10
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 查询成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  allOf:
+                  - $ref: '#/definitions/dto.PageResp'
+                  - properties:
+                      list:
+                        items:
+                          $ref: '#/definitions/model.BizInstallment'
+                        type: array
+                    type: object
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 查询分期账单列表
+      tags:
+      - 分期账单模块
+    post:
+      consumes:
+      - application/json
+      description: 创建新的分期账单，支持设置总金额、期数和每期还款金额
+      parameters:
+      - description: 分期账单创建信息
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.InstallmentCreateReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 创建成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  additionalProperties: true
+                  type: object
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 创建分期账单
+      tags:
+      - 分期账单模块
+  /api/v1/installment/{id}/repay:
+    post:
+      consumes:
+      - application/json
+      description: 偿还分期账单的一期款项
+      parameters:
+      - description: 分期账单ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 还款信息
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.InstallmentRepayReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 还款成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  additionalProperties: true
+                  type: object
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: 分期账单不存在
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 分期还款
+      tags:
+      - 分期账单模块
+  /api/v1/ledger:
+    get:
+      consumes:
+      - application/json
+      description: 查询用户拥有的账本和共享的账本，支持分页
+      parameters:
+      - description: 页码，默认1
+        in: query
+        name: page
+        type: integer
+      - description: 每页大小，默认10
+        in: query
+        name: page_size
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 查询成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  allOf:
+                  - $ref: '#/definitions/dto.PageResp'
+                  - properties:
+                      list:
+                        items:
+                          $ref: '#/definitions/model.BizLedger'
+                        type: array
+                    type: object
+              type: object
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 分页查询账本列表
+      tags:
+      - 账本模块
+    post:
+      consumes:
+      - application/json
+      description: 创建新的账本，支持设置默认账本和货币类型
+      parameters:
+      - description: 账本创建信息
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.LedgerCreateReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 创建成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  additionalProperties: true
+                  type: object
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 创建账本
+      tags:
+      - 账本模块
+  /api/v1/ledger/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: 软删除账本，仅账本所有者可操作
+      parameters:
+      - description: 账本ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 删除成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  additionalProperties: true
+                  type: object
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: 账本不存在
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 删除账本
+      tags:
+      - 账本模块
+    get:
+      consumes:
+      - application/json
+      description: 根据账本ID获取账本详细信息
+      parameters:
+      - description: 账本ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 获取成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/model.BizLedger'
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: 账本不存在
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 获取账本详情
+      tags:
+      - 账本模块
+    put:
+      consumes:
+      - application/json
+      description: 修改账本名称、描述、货币类型等信息
+      parameters:
+      - description: 账本ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 更新信息
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.LedgerUpdateReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 更新成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  additionalProperties: true
+                  type: object
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: 账本不存在
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 更新账本
+      tags:
+      - 账本模块
+  /api/v1/ledger/share:
+    post:
+      consumes:
+      - application/json
+      description: 将账本共享给其他用户，设置权限
+      parameters:
+      - description: 共享信息
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.LedgerShareReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 共享成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  additionalProperties: true
+                  type: object
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: 账本或用户不存在
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 共享账本
+      tags:
+      - 账本模块
+  /api/v1/ledger/share/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: 取消账本共享，仅账本所有者可操作
+      parameters:
+      - description: 共享记录ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 取消成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  additionalProperties: true
+                  type: object
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: 共享记录不存在
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 取消共享
+      tags:
+      - 账本模块
+  /api/v1/stat/account:
+    get:
+      consumes:
+      - application/json
+      description: 统计各账户余额占比
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 查询成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.StatAccountResp'
+              type: object
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 账户统计
+      tags:
+      - 统计模块
+  /api/v1/stat/category:
+    get:
+      consumes:
+      - application/json
+      description: 按分类统计收支情况
+      parameters:
+      - description: 账本ID
+        in: query
+        name: ledger_id
+        type: integer
+      - description: 账单类型：1收入，2支出
+        in: query
+        name: bill_type
+        required: true
+        type: integer
+      - description: 开始时间
+        in: query
+        name: start_time
+        type: string
+      - description: 结束时间
+        in: query
+        name: end_time
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 查询成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.StatCategoryResp'
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 分类统计
+      tags:
+      - 统计模块
+  /api/v1/stat/overview:
+    get:
+      consumes:
+      - application/json
+      description: 获取用户的收支概览数据，包括今日、本周、本月、本年的收支情况
+      parameters:
+      - description: 账本ID
+        in: query
+        name: ledger_id
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 查询成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.StatOverviewResp'
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 收支概览
+      tags:
+      - 统计模块
+  /api/v1/tag:
+    get:
+      consumes:
+      - application/json
+      description: 查询用户的所有标签
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 查询成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  items:
+                    $ref: '#/definitions/model.BizTag'
+                  type: array
+              type: object
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 查询标签列表
+      tags:
+      - 标签模块
+    post:
+      consumes:
+      - application/json
+      description: 创建新的标签，支持自定义颜色
+      parameters:
+      - description: 标签创建信息
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.TagCreateReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 创建成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  additionalProperties: true
+                  type: object
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 创建标签
+      tags:
+      - 标签模块
+  /api/v1/tag/{id}:
+    delete:
+      consumes:
+      - application/json
+      description: 删除标签并解除与账单的关联
+      parameters:
+      - description: 标签ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 删除成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  additionalProperties: true
+                  type: object
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: 标签不存在
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 删除标签
+      tags:
+      - 标签模块
+    put:
+      consumes:
+      - application/json
+      description: 修改标签名称、颜色等信息
+      parameters:
+      - description: 标签ID
+        in: path
+        name: id
+        required: true
+        type: integer
+      - description: 更新信息
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.TagUpdateReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 更新成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  additionalProperties: true
+                  type: object
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "404":
+          description: 标签不存在
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 更新标签
+      tags:
+      - 标签模块
+  /api/v1/user/change-pwd:
+    post:
+      consumes:
+      - application/json
+      description: 修改用户密码，需要验证旧密码，新密码会进行bcrypt加密
+      parameters:
+      - description: 修改密码信息
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.ChangePasswordReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 修改成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  additionalProperties: true
+                  type: object
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权或旧密码错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 修改密码
+      tags:
+      - 用户模块
+  /api/v1/user/info:
+    get:
+      consumes:
+      - application/json
+      description: 根据用户ID获取用户详细信息
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 获取成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.UserInfoResp'
+              type: object
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 获取用户信息
+      tags:
+      - 用户模块
+  /api/v1/user/login:
+    post:
+      consumes:
+      - application/json
+      description: 用户登录接口，验证用户名密码，生成JWT访问令牌和刷新令牌
+      parameters:
+      - description: 登录信息
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UserLoginReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 登录成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.UserLoginResp'
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 用户名或密码错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      summary: 用户登录
+      tags:
+      - 用户模块
+  /api/v1/user/refresh-token:
+    post:
+      consumes:
+      - application/json
+      description: 使用刷新令牌生成新的访问令牌
+      parameters:
+      - description: 刷新令牌信息
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.RefreshTokenReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 刷新成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  $ref: '#/definitions/dto.RefreshTokenResp'
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 刷新令牌无效
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      summary: 刷新访问令牌
+      tags:
+      - 用户模块
+  /api/v1/user/register:
+    post:
+      consumes:
+      - application/json
+      description: 用户注册接口，支持用户名密码注册，密码会进行bcrypt加密
+      parameters:
+      - description: 注册信息
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UserRegisterReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 注册成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  additionalProperties: true
+                  type: object
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      summary: 用户注册
+      tags:
+      - 用户模块
+  /api/v1/user/update:
+    put:
+      consumes:
+      - application/json
+      description: 更新用户昵称、头像、邮箱、手机号等信息
+      parameters:
+      - description: 更新信息
+        in: body
+        name: req
+        required: true
+        schema:
+          $ref: '#/definitions/dto.UserUpdateReq'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: 更新成功
+          schema:
+            allOf:
+            - $ref: '#/definitions/dto.Response'
+            - properties:
+                data:
+                  additionalProperties: true
+                  type: object
+              type: object
+        "400":
+          description: 请求参数错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "401":
+          description: 未授权
+          schema:
+            $ref: '#/definitions/dto.Response'
+        "500":
+          description: 服务器内部错误
+          schema:
+            $ref: '#/definitions/dto.Response'
+      security:
+      - Bearer: []
+      summary: 更新用户信息
+      tags:
+      - 用户模块
+swagger: "2.0"
